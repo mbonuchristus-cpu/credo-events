@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | Credo Events Lagos Nigeria</title>
+    <meta name="description" content="Meet the founder behind Credo Events. Lagos' premier event planner specializing in weddings, birthdays, Ago Festac Credo events. Our story.">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+   <link rel="shortcut icon" href="credo.jpg" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --black: #1a1a1a;
+            --dark-gold: #B8860B;
+            --gray: #2d2d2d;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; color: white; overflow-x: hidden; }
+
+        /* Video Background */
+        .hero-video { position: fixed; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+        .hero-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: -1; }
+
+        /* Header */
+        header { position: fixed; top: 0; width: 100%; z-index: 1000; background: rgba(0,0,0,0.95); padding: 1rem 0; }
+        nav { max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 3rem; }
+        .logo { font-family: 'Cinzel', serif; font-size: 2rem; background: linear-gradient(45deg, var(--gold), #fff); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+        .nav-links { display: flex; list-style: none; gap: 2rem; }
+        .nav-links a { color: white; text-decoration: none; font-weight: 500; padding: 0.5rem 1rem; border-radius: 25px; transition: all 0.3s; }
+        .nav-links a:hover, .nav-links a.active { background: var(--gold); color: var(--black); }
+        .hamburger { display: none; flex-direction: column; cursor: pointer; gap: 5px; }
+        .hamburger span { width: 30px; height: 3px; background: var(--gold); }
+
+        /* Hero */
+        .hero { height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+        .hero h1 { font-family: 'Cinzel', serif; font-size: clamp(3.5rem, 8vw, 6rem); background: linear-gradient(45deg, var(--gold), #fff); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; color: transparent; margin-bottom: 1rem; }
+        .hero p { font-size: 1.5rem; max-width: 700px; margin-bottom: 2rem; }
+
+        /* About Section */
+        .about-section { padding: 120px 3rem 80px; background: rgba(0,0,0,0.8); }
+        .container { max-width: 1400px; margin: 0 auto; }
+        .section-title { text-align: center; font-family: 'Cinzel', serif; font-size: 4rem; background: linear-gradient(45deg, var(--gold), #fff); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; color: transparent; margin-bottom: 5rem; }
+
+        /* Founder Profile */
+        .founder-profile { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; margin-bottom: 5rem; }
+        .founder-photo { position: relative; }
+        .founder-photo img { 
+            width: 100%; height: 500px; object-fit: cover; 
+            border-radius: 30px; box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+            border: 5px solid rgba(212,175,55,0.3);
+        }
+        .founder-photo::before {
+            content: ''; position: absolute; top: -20px; left: -20px; right: -20px; bottom: -20px;
+            background: linear-gradient(45deg, var(--gold), var(--dark-gold));
+            border-radius: 35px; z-index: -1; opacity: 0.3;
+        }
+        .founder-info h2 { font-family: 'Cinzel', serif; font-size: 3rem; background: linear-gradient(45deg, var(--gold), #fff); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; color: transparent; margin-bottom: 2rem; }
+        .founder-info .highlight { color: var(--gold); font-weight: 700; font-size: 1.3rem; }
+        .founder-info p { font-size: 1.2rem; line-height: 1.8; margin-bottom: 2rem; opacity: 0.9; }
+
+        /* Stats */
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 3rem; text-align: center; background: linear-gradient(135deg, var(--gold), var(--dark-gold)); padding: 4rem; border-radius: 30px; margin: 5rem 0; }
+        .stat-number { font-size: 4rem; font-weight: 700; font-family: 'Cinzel', serif; color: var(--black); margin-bottom: 1rem; }
+        .stat-label { font-size: 1.3rem; font-weight: 600; }
+
+        /* Mission Section */
+        .mission { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; background: rgba(255,255,255,0.05); padding: 4rem; border-radius: 25px; border: 1px solid rgba(212,175,55,0.2); backdrop-filter: blur(10px); }
+        .mission-text h3 { font-family: 'Cinzel', serif; font-size: 2.5rem; background: linear-gradient(45deg, var(--gold), #fff); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; color: transparent; margin-bottom: 2rem; }
+        .mission-icon { font-size: 6rem; color: var(--gold); text-align: center; margin-bottom: 2rem; }
+
+        /* Quick Links */
+        .quick-links { padding: 80px 3rem; background: rgba(0,0,0,0.8); text-align: center; }
+        .links-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 3rem; max-width: 1000px; margin: 3rem auto 0; }
+        .link-item { background: rgba(255,255,255,0.05); padding: 3rem 2rem; border-radius: 20px; border: 2px solid rgba(212,175,55,0.3); transition: all 0.3s; cursor: pointer; }
+        .link-item:hover { background: rgba(212,175,55,0.1); border-color: var(--gold); transform: translateY(-10px); }
+        .link-icon { font-size: 4rem; color: var(--gold); margin-bottom: 1.5rem; }
+        .link-item h3 { font-family: 'Cinzel', serif; font-size: 1.8rem; margin-bottom: 1rem; }
+        .cta-btn { background: linear-gradient(45deg, var(--gold), var(--dark-gold)); color: var(--black); padding: 1.2rem 3rem; border: none; border-radius: 50px; font-size: 1.2rem; font-weight: 600; text-decoration: none; box-shadow: 0 10px 30px rgba(212,175,55,0.4); transition: all 0.3s; display: inline-block; margin-top: 2rem; }
+        .cta-btn:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(212,175,55,0.6); }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .hamburger { display: flex; }
+            .nav-links { display: none; position: absolute; top: 100%; left: 0; width: 100%; background: rgba(0,0,0,0.98); flex-direction: column; padding: 2rem; gap: 1rem; }
+            .nav-links.active { display: flex; }
+            nav { padding: 1rem 2rem; }
+            .founder-profile, .mission { grid-template-columns: 1fr; gap: 3rem; text-align: center; }
+            .founder-photo img { height: 400px; }
+            .stats-grid{justify-content: center;}
+            .mission{justify-content: center;}
+        }
+
+        /* ============================================
+   PERFECT MOBILE RESPONSIVE CSS - ALL PAGES
+   ============================================ */
+
+@media (max-width: 768px) {
+    /* Navigation */
+    .hamburger { display: flex; }
+    .nav-links { 
+        display: none; 
+        position: absolute; top: 100%; left: 0; width: 100%; 
+        background: rgba(0,0,0,0.98); flex-direction: column; 
+        padding: 2rem; gap: 1.5rem; text-align: center;
+    }
+    .nav-links.active { display: flex; }
+    nav { padding: 1rem 2rem; }
+    .logo { font-size: 1.5rem; }
+
+    /* Hero Section */
+    .hero { padding: 0 2rem; }
+    .hero h1 { font-size: 2.5rem; line-height: 1.2; margin-bottom: 1rem; }
+    .hero p { font-size: 1.2rem; padding: 0 1rem; }
+    .cta-buttons, .cta-btn { 
+        flex-direction: column; width: 100%; max-width: 300px; 
+        margin: 0 auto; text-align: center;
+    }
+    .cta-btn { padding: 1rem 2rem; font-size: 1.1rem; }
+
+    /* Container & Padding */
+    .container { padding: 0 1.5rem; }
+    .services, .gallery, .about-section, .faq, .stats, .contact, .map-section, .main-gallery, .quick-links { 
+        padding: 80px 1.5rem 60px !important; 
+    }
+
+    /* Gallery & Images */
+    .gallery-grid, .services-grid { 
+        grid-template-columns: 1fr; gap: 2rem; 
+    }
+    .gallery-item, .service-card { height: 300px; }
+    .gallery-item img { height: 100%; }
+    .founder-photo img { height: 350px !important; }
+    .map-iframe { height: 300px !important; }
+
+    /* Text & Titles */
+    .section-title { font-size: 2.5rem !important; margin-bottom: 3rem; padding: 0 1rem; }
+    h2, h3 { line-height: 1.3; }
+
+    /* Stats & Grids */
+    .stats-grid, .links-grid { 
+        grid-template-columns: repeat(2, 1fr); gap: 2rem; 
+        padding: 2rem 1rem !important;
+    }
+    .stat-number { font-size: 2.5rem !important; }
+    .contact-content, .founder-profile, .mission, .map-content { 
+        grid-template-columns: 1fr !important; gap: 2rem !important; text-align: center !important; 
+    }
+
+    /* FAQ */
+    .faq-question { font-size: 1.1rem; padding: 1.5rem !important; }
+    .faq-answer { padding: 1.5rem !important; }
+
+    /* Social & Contact */
+    .social-links, .contact-links { 
+        flex-direction: column; gap: 1.5rem; align-items: center; 
+    }
+    .contact-links a { font-size: 2rem; }
+
+    /* Spacers */
+    .spacer { height: 60vh !important; }
+    .spacer-overlay h2 { font-size: 2.5rem !important; padding: 0 2rem; }
+
+    /* Lightbox */
+    .lightbox img { max-width: 95%; max-height: 80%; }
+    .lightbox-close { top: 20px; right: 20px; font-size: 2.5rem; }
+
+    /* Footer */
+    footer { padding: 2rem 1.5rem !important; }
+}
+
+/* Extra Small Mobile (under 480px) */
+@media (max-width: 480px) {
+    /* Tighter spacing */
+    .services, .gallery, .about-section, .faq, .stats, .contact { padding: 60px 1rem 40px !important; }
+    
+    /* Single column stats */
+    .stats-grid, .links-grid { grid-template-columns: 1fr !important; }
+    
+    /* Smaller hero text */
+    .hero h1 { font-size: 2rem !important; }
+    .section-title { font-size: 2rem !important; }
+    
+    /* Touch-friendly buttons */
+    .cta-btn { padding: 1rem 1.5rem; font-size: 1rem; width: 100%; }
+    
+    /* Gallery items smaller */
+    .gallery-item, .service-card { height: 280px; }
+    .founder-photo img { height: 300px !important; }
+    
+    /* Nav tighter */
+    .nav-links { padding: 1.5rem !important; gap: 1rem !important; }
+}
+
+/* Landscape Mobile Fix */
+@media (max-height: 500px) and (orientation: landscape) {
+    .hero { height: 70vh; }
+    .spacer { height: 50vh !important; }
+}
+
+    </style>
+</head>
+<body>
+    <!-- YOUR LOCAL VIDEO -->
+    <video class="hero-video" autoplay muted loop playsinline>
+        <source src="mummy.mp4" type="video/mp4">
+    </video>
+    <div class="hero-overlay"></div>
+
+    <header>
+        <nav>
+            <div class="logo">Credo Events</div>
+            <ul class="nav-links">
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="index.html#map">Location</a></li>
+                <li><a href="index.html#contact" class="active">Contact</a></li>
+            </ul>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span><span></span><span></span>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>About Our Vision</h1>
+        <p>Creating unforgettable moments with flawless execution</p>
+    </section>
+
+    <section class="about-section">
+        <div class="container">
+            <h2 class="section-title">Meet The Founder</h2>
+            
+            <!-- FOUNDER PHOTO SPACE - PUT HER PICTURE HERE -->
+            <div class="founder-profile">
+                <div class="founder-photo">
+                    <!-- ✅ REPLACE WITH HER PHOTO: your-photo.jpg (recommended 800x1000px) -->
+                    <img src="mum.jpeg" alt="Amaka Mbonu - Founder of Credo Events" />
+                    <!-- OR UPLOAD YOUR PHOTO: <img src="amaka.jpg" alt="Amaka - Founder"> -->
+                </div>
+                <div class="founder-info">
+                    <h2>Amaka Mbonu</h2>
+<p class="highlight">Over 15+ Years of Experience Turning Visions into Reality</p>
+<p>From intimate gatherings to large-scale celebrations of over 1,000 guests, Amaka has planned and delivered more than 250 events across Lagos, specializing in <strong>church events</strong>, weddings, and corporate galas.</p>
+<p>Her signature approach blends <strong>Lagos luxury with timeless elegance</strong>, ensuring every detail is carefully curated—from bespoke floral designs to crystal chandeliers.</p>
+<p>"<em>Your dream event deserves flawless execution.</em>"</p>
+
+                </div>
+            </div>
+
+            <!-- STATS -->
+            <div class="stats-grid">
+                <div class="stat">
+                    <div class="stat-number">250+</div>
+                    <div class="stat-label">Events Planned</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">15+</div>
+                    <div class="stat-label">Years Experience</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">98%</div>
+                    <div class="stat-label">Client Satisfaction</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">Lagos</div>
+                    <div class="stat-label">Based & Serving</div>
+                </div>
+            </div>
+
+            <!-- MISSION -->
+            <div class="mission">
+                <div class="mission-icon">
+                    <i class="fa-solid fa-wand-magic-sparkles fa-spin-pulse"></i>
+                </div>
+                <div class="mission-text">
+                    <h3>Our Mission</h3>
+                    <p>We believe every celebration deserves <strong>luxury treatment</strong>. From concept to cleanup, we handle every detail so you can enjoy every moment.</p>
+                    <p>Serving <strong>Festac, Lekki, Ikeja, Victoria Island</strong> and entire Lagos State.</p>
+                    <a href="https://wa.me/2347037965846?text=Hi Amaka! I read your about page. Let's plan my event!" class="cta-btn" target="_blank">Start Planning</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUICK LINKS -->
+    <section class="quick-links">
+        <div class="container">
+            <h2 class="section-title" style="margin-bottom: 2rem;">Explore More</h2>
+            <div class="links-grid">
+                <div class="link-item">
+                    <div class="link-icon"><i class="fas fa-images"></i></div>
+                    <h3>Gallery</h3>
+                    <p>See our stunning events</p>
+                    <a href="gallery.html" style="color: var(--gold); text-decoration: none; font-weight: 600;">View Gallery →</a>
+                </div>
+                <div class="link-item">
+                    <div class="link-icon"><i class="fas fa-phone"></i></div>
+                    <h3>Contact</h3>
+                    <p>+234 703 796 5846</p>
+                    <a href="https://wa.me/2347037965846" style="color: var(--gold); text-decoration: none; font-weight: 600;" target="_blank">WhatsApp →</a>
+                </div>
+                <div class="link-item">
+                    <div class="link-icon"><i class="fas fa-home"></i></div>
+                    <h3>Home</h3>
+                    <p>Back to main site</p>
+                    <a href="index.html" style="color: var(--gold); text-decoration: none; font-weight: 600;">Go Home →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer style="background: var(--gray); padding: 3rem; text-align: center;">
+        <p>&copy; 2025 Credo Events. Lagos' Premier Event Planners. | 312 Road, Festac Block 4</p>
+        <div style="display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem;">
+            <a href="https://www.instagram.com/credoeventspage/" target="_blank" style="color: var(--gold); font-size: 1.8rem;"><i class="fab fa-instagram"></i></a>
+            <!-- <a href="https://tiktok.com/@runpirehub" target="_blank" style="color: var(--gold); font-size: 1.8rem;"><i class="fab fa-tiktok"></i></a> -->
+            <a href="https://web.facebook.com/p/Credoevents-Page-100036310125870/?_rdc=1&_rdr#" target="_blank" style="color: var(--gold); font-size: 1.8rem;"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://wa.me/2347037965846" target="_blank" style="color: var(--gold); font-size: 1.8rem;"><i class="fab fa-whatsapp"></i></a>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        }
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
